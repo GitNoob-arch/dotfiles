@@ -1,0 +1,45 @@
+#! /bin/sh
+
+pgrep -x sxhkd > /dev/null || sxhkd &
+
+
+bspc monitor -d 1 2 3 4 5
+
+bspc config focus_follows_pointer true
+
+# Window borders (Auto-Generate)
+bspc config focused_border_color "#FFFFFF"
+bspc config normal_border_color "#000000"
+bspc config border_width 3
+bspc config borderless_monocle true
+
+# fix pointer
+xsetroot -cursor_name left_ptr
+
+# gaps
+bspc config gapless_monocle false
+bspc config window_gap 5
+
+# launch notification daemon
+dunst -config $HOME/.config/bspwm/dunstrc &
+
+# start compositor
+picom --config $HOME/.config/bspwm/picom_configurations/1.conf &
+
+# moving floating windows and resize them with mouse, hold alt key
+bspc config pointer_modifier mod4
+bspc config pointer_action1 move
+bspc config pointer_action2 resize_side
+bspc config pointer_action3 resize_corner
+
+bspc rule -a TelegramDesktop state=floating follow=on rectangle=350x700+1525+40
+bspc rule -a bleuberry state=floating follow=on rectangle=350x700+1525+40
+bspc rule -a firefox desktop='^2' state=tiled
+bspc rule -a steam desktop='^4' state=tiled
+bspc rule -a thunar desktop='^3' state=tiled
+bspc rule -a obs-studio desktop='^5' state=tield
+
+#AUTORUN
+flameshot &
+feh  --no-fehbg --bg-fill $HOME/Pictures/car1.jpg &
+$HOME/.config/polybar/launch.sh &

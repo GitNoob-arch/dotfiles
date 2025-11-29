@@ -1,0 +1,21 @@
+[font.bold]
+style = "Bold"
+
+[font.bold_italic]
+style = "Bold italic"
+
+[font.normal]
+family = "jetBrainsMono Nerd Font"
+style = "Regular"
+
+
+[cursor.style]
+blinking = "Always"
+shape = "Beam"
+
+
+[terminal.shell]
+program = "/usr/bin/fish"
+
+[window]
+opacity = 0.7

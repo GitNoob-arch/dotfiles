@@ -1,0 +1,5 @@
+#!/bin/sh
+
+killall -q polybar
+echo "---" | tee -a /tmp/first_bar.log
+polybar main >> /tmp/first_bar.log
